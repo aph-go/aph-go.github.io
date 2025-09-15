@@ -3,109 +3,106 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Hi, I'm Your Name</title>
+  <title>My Site</title>
   <meta name="description" content="Personal site" />
   <style>
-    :root{
-      --bg: #fbf7f2;
+    :root {
+      --bg: #fdfaf6;
       --text: #2d2a26;
       --muted: #6b655f;
       --radius: 18px;
       --shadow: 0 6px 20px rgba(0,0,0,.06);
-      --pink: #ffe1e6;
-      --peach: #ffe7cf;
-      --yellow: #fff1bf;
-      --gray: #f1efe9;
-      --link: #7b4eff;
-      --link-visited: #5b3bc4;
+
+      /* your palette */
+      --green-dark: #005A31;
+      --green: #00703D;
+      --orange: #FF8C01;
+      --orange-light: #FF6B18;
+      --brown: #993300;
+      --brown-dark: #6D3012;
     }
+
     * { box-sizing: border-box; }
-    html, body { height: 100%; }
-    body{
+    body {
       margin: 0;
-      font: 17px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji;
+      font: 17px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
       color: var(--text);
-      background: radial-gradient(1200px 600px at 20% -10%, #ffffff 0%, transparent 60%), var(--bg);
     }
-    .wrap{
+
+    .wrap {
       max-width: 1050px;
       margin: 60px auto;
       padding: 0 20px;
     }
-    h1{
-      font-size: 28px;
-      margin: 0 0 22px 0;
-      letter-spacing: -0.2px;
-    }
-    a{ color: var(--link); text-decoration: none; }
-    a:hover{ text-decoration: underline; }
-    a:visited{ color: var(--link-visited); }
 
-    /* grid of cards */
-    .grid{
+    h1 { font-size: 28px; margin: 0 0 22px; }
+    a { color: var(--brown); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .grid {
       display: grid;
       grid-template-columns: repeat(12, 1fr);
       gap: 20px;
     }
-    .note{
+
+    .note {
       padding: 18px 20px;
       border-radius: var(--radius);
       box-shadow: var(--shadow);
-      background: var(--gray);
-      border: 1px solid #eae6df;
+      color: white;
     }
-    .pink{ background: var(--pink); }
-    .peach{ background: var(--peach); }
-    .yellow{ background: var(--yellow); }
-    .gray{ background: var(--gray); }
 
-    /* layout sizing similar to screenshot */
-    .span-7{ grid-column: span 7; }
-    .span-5{ grid-column: span 5; }
-    .span-12{ grid-column: span 12; }
+    .green-dark { background: var(--green-dark); }
+    .green { background: var(--green); }
+    .orange { background: var(--orange); }
+    .orange-light { background: var(--orange-light); }
+    .brown { background: var(--brown); }
+    .brown-dark { background: var(--brown-dark); }
 
-    /* typography tweaks */
-    .kicker{ color: var(--muted); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: .06em; }
-    ol{ padding-left: 20px; }
-    li{ margin: .25rem 0; }
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+    .span-12 { grid-column: span 12; }
 
-    /* responsive */
-    @media (max-width: 880px){
+    @media (max-width: 880px) {
       .span-7, .span-5, .span-12 { grid-column: 1 / -1; }
     }
   </style>
 </head>
 <body>
   <main class="wrap">
-    <h1>Hi, I'm Your Name</h1>
+    <h1>Hi, I'm [Your Name]</h1>
 
     <section class="grid">
-      <article class="note pink span-7">
-        <p>I'm a technologist and writer. I'm currently a Fellow at <a href="#">Some Organization</a> and previously at <a href="#">Another Org</a>. I care about giving people meaningful choices about the tech in their lives.</p>
+      <article class="note green-dark span-7">
+        <p>[Short bio goes here. Replace this placeholder text later.]</p>
       </article>
 
-      <article class="note peach span-5">
-        <p>I created a browser tool, <a href="#">Project Name</a>, that grew into <em>a thing</em>. Now I'm exploring how to make tech more humane.</p>
+      <article class="note orange span-5">
+        <p>[Something you’ve worked on goes here. Placeholder text.]</p>
       </article>
 
-      <article class="note yellow span-7">
-        <h3 style="margin:0 0 8px 0;">What I'm working on</h3>
+      <article class="note green span-7">
+        <h3>What I'm working on</h3>
         <ol>
-          <li>Ways to give billions of people choice over AI on their phones.</li>
-          <li><a href="#"><strong>Attention!</strong></a> — a small publication that makes tech fun and thoughtful.</li>
-          <li>A tiny platform that crowdsources and displays most-viewed short videos by country and month.</li>
+          <li>[First project placeholder]</li>
+          <li>[Second project placeholder]</li>
+          <li>[Third project placeholder]</li>
         </ol>
       </article>
 
-      <article class="note gray span-5">
-        <p>Get in touch: <a href="mailto:hi@example.com">hi@example.com</a></p>
+      <article class="note brown span-5">
+        <p>Get in touch: <a href="mailto:you@example.com">you@example.com</a></p>
       </article>
     </section>
 
-    <footer style="margin-top:40px;color:var(--muted);font-size:14px;">
-      <p>© <span id="year"></span> Your Name</p>
+    <footer style="margin-top:40px; color: var(--muted); font-size:14px;">
+      <p>© <span id="year"></span> [Your Name]</p>
     </footer>
   </main>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
